@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum</title>
+  <meta name="description" content="Full training curriculum.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="curriculum">
+
+<header class="site">
+  <nav class="nav">
+    <a class="wordmark" href="index.html">
+      <span class="mono-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="#1F1D1A" stroke-width="2.4"/><path d="M24 5.5v4M24 38.5v4M5.5 24h4M38.5 24h4" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round"/><path d="M16.5 31.5 31.5 16.5M31.5 16.5l-7.2 1.6M31.5 16.5l-1.6 7.2" stroke="#B65C39" stroke-width="2.8" stroke-linecap="round"/><circle cx="16.5" cy="31.5" r="2" fill="#1F1D1A"/></svg></span>
+      <span class="name">Pierre-Antoine Descôteaux
+        <span class="tag" data-i18n="nav.tag">AI consulting</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="services.html" class="active" data-i18n="nav.services">Services</a>
+      <a href="approach.html" data-i18n="nav.approach">Approach</a>
+      <a href="blog.html" data-i18n="nav.blog">Articles</a>
+      <a href="services.html#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      <button class="lang-toggle" aria-label="Switch language">FR</button>
+    </div>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main class="cur-page">
+  <div class="wrap wrap-narrow">
+    <a class="cur-back" href="services.html" data-i18n="cur.back">← All services</a>
+
+    <div class="cur-head">
+      <div>
+        <span class="lvlchip cur-lvl"></span>
+        <h1 class="cur-title"></h1>
+        <p class="cur-tagline muted"></p>
+      </div>
+      <button class="btn btn-ghost cur-print" onclick="window.print()" data-i18n="cur.print">Print or save as PDF</button>
+    </div>
+
+    <div class="cur-meta">
+      <div><div class="cur-meta-label" data-i18n="cur.duration">Duration</div><div class="cur-duration"></div></div>
+      <div><div class="cur-meta-label" data-i18n="cur.audience">Who it's for</div><div class="cur-audience"></div></div>
+    </div>
+
+    <h2 class="cur-h2" data-i18n="cur.modules">Curriculum</h2>
+    <div class="cur-modules"></div>
+
+    <h2 class="cur-h2" data-i18n="cur.outcomes">What you leave with</h2>
+    <ul class="cur-outcomes"></ul>
+
+    <p class="cur-note muted"></p>
+
+    <a class="btn btn-primary cur-cta" href="mailto:pierreantoinedescoteaux@gmail.com" data-i18n="cur.cta">Book this training</a>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="fmark">Pierre-Antoine Descôteaux</div>
+      <div data-i18n="footer.line">AI consulting for organizations in Quebec and Canada.</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px">
+      <a href="mailto:pierreantoinedescoteaux@gmail.com" data-i18n="footer.contact">Write to us</a>
+      <button class="lang-toggle" aria-label="Switch language">FR</button>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/curricula.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function () {
+  const id = new URLSearchParams(location.search).get("t");
+  function render() {
+    const data = (typeof CURRICULA !== "undefined") && CURRICULA[id];
+    if (!data) { location.replace("services.html"); return; }
+    const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+    const c = data[lang] || data.en;
+    document.title = c.title + " — Curriculum";
+    document.querySelector(".cur-lvl").textContent = c.level;
+    document.querySelector(".cur-title").textContent = c.title;
+    document.querySelector(".cur-tagline").textContent = c.tagline;
+    document.querySelector(".cur-duration").textContent = c.duration;
+    document.querySelector(".cur-audience").textContent = c.audience;
+    const mods = document.querySelector(".cur-modules");
+    mods.innerHTML = "";
+    c.modules.forEach((m, i) => {
+      const d = document.createElement("div");
+      d.className = "cur-module";
+      d.innerHTML = "<div class='cur-mod-num'>" + (i + 1) + "</div><div><h3></h3><ul></ul></div>";
+      d.querySelector("h3").textContent = m.name;
+      const ul = d.querySelector("ul");
+      m.points.forEach(p => { const li = document.createElement("li"); li.textContent = p; ul.appendChild(li); });
+      mods.appendChild(d);
+    });
+    const outs = document.querySelector(".cur-outcomes");
+    outs.innerHTML = "";
+    c.outcomes.forEach(o => { const li = document.createElement("li"); li.textContent = o; outs.appendChild(li); });
+    const note = document.querySelector(".cur-note");
+    note.textContent = c.note || "";
+    note.style.display = c.note ? "" : "none";
+  }
+  document.addEventListener("DOMContentLoaded", render);
+  document.addEventListener("langchange", render);
+})();
+</script>
+</body>
+</html>
