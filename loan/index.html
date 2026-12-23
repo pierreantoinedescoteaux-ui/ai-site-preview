@@ -111,7 +111,7 @@ const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.
 const nowState = stateAt(today), owedToday = Math.max(0, r2(nowState.b + nowState.a));
 let skip = new Set();
 $("today").textContent = money(owedToday);
-$("asof").textContent = fmt(today, { month: "long", day: "numeric", year: "numeric" }) + ". It grows by about " + money(nowState.b * RATE / 365) + " a day.";
+$("asof").textContent = fmt(today, { month: "long", day: "numeric", year: "numeric" }) + ". It grows with interest at 7% per year.";
 $("how").textContent = "7% interest per year, counted daily. Unpaid interest is added to the balance every October 18. Payments are on the 1st of the month. No late fees." +
   (PAYMENTS.length ? " Last payment recorded: " + money(PAYMENTS.at(-1)[1]) + " on " + fmt(utc(PAYMENTS.at(-1)[0]), { month: "long", day: "numeric", year: "numeric" }) + "." : "");
 
